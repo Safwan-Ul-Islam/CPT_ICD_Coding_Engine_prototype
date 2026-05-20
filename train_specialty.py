@@ -38,7 +38,7 @@ MODEL_OUT_DIR.mkdir(parents=True, exist_ok=True)
 MODEL_NAME    = 'dmis-lab/biobert-base-cased-v1.2'
 MAX_LEN       = 512
 BATCH_SIZE    = 16    # safe for T4 16GB with BioBERT
-EPOCHS        = 5
+EPOCHS        = 10
 LR            = 2e-5
 WEIGHT_DECAY  = 0.01
 WARMUP_RATIO  = 0.10   # 10% of total steps
@@ -211,6 +211,7 @@ def train():
     _, val_acc, val_f1, all_labels, all_preds = evaluate(model, val_loader, criterion, le)
     report = classification_report(
         all_labels, all_preds,
+        labels=list(range(len(le.classes_))),
         target_names=le.classes_,
         zero_division=0,
         output_dict=True
