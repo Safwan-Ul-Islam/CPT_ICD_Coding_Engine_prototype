@@ -474,11 +474,16 @@ def run_eda(df: pd.DataFrame) -> dict:
 def split_and_save(df: pd.DataFrame) -> None:
     print(f"\n[+] Splitting dataset (70/15/15 stratified by specialty_label)")
 
-    # Specialties with too few samples (<3) can't be stratified — merge into 'other_rare'
+    # Calculate minimum samples needed per class to survive both stratified splits.
+    # First split takes 30% → temp needs ≥2 per class → original needs ≥ ceil(2/0.30) = 7.
+    # Add 1 for safety → threshold = 8.
+    min_samples = int(np.ceil(2 / (1 - TRAIN_RATIO))) + 1
+
     counts = df['specialty_label'].value_counts()
-    rare = counts[counts < 3].index.tolist()
+    rare = counts[counts < min_samples].index.tolist()
+    df = df.copy()
     if rare:
-        print(f"    [WARN] {len(rare)} specialties with <3 samples merged into 'other_rare': {rare}")
+        print(f"    [WARN] {len(rare)} specialties with <{min_samples} samples merged into 'other_rare': {rare}")
         df['_strat_label'] = df['specialty_label'].apply(
             lambda x: 'other_rare' if x in rare else x
         )
@@ -488,6 +493,16 @@ def split_and_save(df: pd.DataFrame) -> None:
     train_df, temp_df = train_test_split(
         df, test_size=(1 - TRAIN_RATIO), stratify=df['_strat_label'], random_state=SPLIT_SEED
     )
+    # Re-merge any class that ended up with <2 samples in temp after the first split
+    temp_counts = temp_df['_strat_label'].value_counts()
+    temp_rare   = temp_counts[temp_counts < 2].index.tolist()
+    if temp_rare:
+        print(f"    [WARN] {len(temp_rare)} labels with <2 samples in temp — merging into 'other_rare'")
+        temp_df = temp_df.copy()
+        temp_df['_strat_label'] = temp_df['_strat_label'].apply(
+            lambda x: 'other_rare' if x in temp_rare else x
+        )
+
     val_ratio_of_temp = VAL_RATIO / (1 - TRAIN_RATIO)
     val_df, test_df = train_test_split(
         temp_df, test_size=(1 - val_ratio_of_temp), stratify=temp_df['_strat_label'], random_state=SPLIT_SEED
