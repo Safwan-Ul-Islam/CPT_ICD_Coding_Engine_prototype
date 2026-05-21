@@ -25,7 +25,12 @@ tokenizer  = AutoTokenizer.from_pretrained(MODEL_DIR / 'bert')
 bert       = AutoModel.from_pretrained(MODEL_DIR / 'bert').to(DEVICE)
 with open(MODEL_DIR / 'label_encoder.pkl', 'rb') as f:
     le = pickle.load(f)
-classifier = nn.Linear(bert.config.hidden_size, len(le.classes_)).to(DEVICE)
+classifier = nn.Sequential(
+    nn.Linear(bert.config.hidden_size, 256),
+    nn.ReLU(),
+    nn.Dropout(0.4),
+    nn.Linear(256, len(le.classes_)),
+).to(DEVICE)
 classifier.load_state_dict(torch.load(MODEL_DIR / 'classifier_head.pt', map_location=DEVICE))
 bert.eval()
 classifier.eval()

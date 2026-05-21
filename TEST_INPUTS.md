@@ -96,7 +96,7 @@ Patient is a 28-year-old G2P1 at 36 weeks gestation presenting for routine prena
 ---
 
 ## Endocrinology
-**Expected:** `endocrinology`
+**Expected:** `other_rare` *(merged in v6 — too few training samples)*
 
 ```
 Patient is a 54-year-old male with type 2 diabetes presenting for 3-month follow-up. HbA1c 9.8%, up from 8.4%. Fasting glucose 218. Blood pressure 142/88. LDL 138. Reports poor dietary compliance and missed doses of metformin. Assessment: Uncontrolled T2DM with hypertension and hyperlipidemia. Plan: add glipizide 5mg, intensify dietary counseling, increase lisinopril, start atorvastatin 40mg.
@@ -144,6 +144,183 @@ Patient is a 45-year-old male with a 6-month history of a changing mole on his b
 
 ```
 45-year-old unrestrained driver involved in high-speed MVC. GCS 14 on arrival. BP 88/60, HR 124. FAST exam positive in Morrison's pouch. Chest x-ray shows left pneumothorax. Assessment: Hemorrhagic shock, splenic laceration, left pneumothorax. Plan: two large bore IVs, massive transfusion protocol, left chest tube, emergent surgery consult.
+```
+
+---
+
+---
+
+# Hardest Classes (v6 — F1 = 0.00–0.67)
+Use these to specifically stress-test the classes the model struggles most with.
+
+---
+
+## Emergency
+**Expected:** `emergency`
+*(Model often confuses with surgery or general_medicine — watch top-3)*
+
+```
+32-year-old female brought in by ambulance after collapsing at work. Witnessed loss of consciousness for 90 seconds. On arrival GCS 15, BP 90/60, HR 112, diaphoretic. 12-lead ECG shows wide-complex tachycardia at 180bpm. IV access obtained, synchronized cardioversion performed. Assessment: Ventricular tachycardia with hemodynamic instability. Plan: amiodarone infusion, cardiology stat consult, ICU admission, defibrillator at bedside.
+```
+
+```
+18-year-old male with known peanut allergy brought in by EMS after accidental peanut ingestion at a restaurant. Diffuse urticaria, stridor, SpO2 90% on room air, BP 78/50. Assessment: Anaphylactic shock. Plan: epinephrine 0.3mg IM, diphenhydramine, methylprednisolone, 1L NS bolus, airway monitoring, observation for biphasic reaction.
+```
+
+---
+
+## Discharge Summary
+**Expected:** `discharge_summary`
+*(Model sometimes predicts the primary diagnosis specialty instead)*
+
+```
+DISCHARGE SUMMARY. Patient: 67-year-old male. Admission diagnosis: Community-acquired pneumonia. Hospital course: Patient admitted with fever, productive cough, and hypoxia. Started on ceftriaxone and azithromycin. Blood cultures negative. Improved on day 3, transitioned to oral antibiotics. Discharge condition: Stable. Discharge medications: Azithromycin 250mg daily x5 days, albuterol inhaler PRN. Follow-up: Primary care in 1 week, repeat CXR in 6 weeks.
+```
+
+```
+DISCHARGE SUMMARY. Patient: 58-year-old female admitted for elective total knee replacement. Procedure performed without complications. Physical therapy initiated POD1. Hemoglobin stable at 10.2. DVT prophylaxis with enoxaparin. Discharged POD3 to home with walker. Discharge instructions: Weight-bearing as tolerated, ice 20 minutes 4x/day, wound care. Follow-up: Orthopedic clinic in 2 weeks.
+```
+
+---
+
+## IME / QME
+**Expected:** `ime_qme`
+*(Independent/Qualified Medical Evaluation — legal/workers' comp format)*
+
+```
+INDEPENDENT MEDICAL EXAMINATION. Claimant: 44-year-old male, assembly line worker. Date of injury: 10/12/2023. Chief complaint: Right shoulder pain following lifting incident at work. Review of records completed. Physical examination performed. Diagnosis: Rotator cuff tendinopathy, causally related to the described mechanism of injury. Apportionment: 80% industrial, 20% pre-existing degenerative changes. Work restrictions: No lifting greater than 10 pounds overhead. MMI has been reached. Permanent impairment rating: 8% whole person impairment per AMA Guides 5th edition.
+```
+
+---
+
+## General Medicine
+**Expected:** `general_medicine`
+*(Broad notes — model may prefer more specific specialties)*
+
+```
+52-year-old male presenting for annual wellness exam. PMH: Hypertension, hyperlipidemia, GERD. Current medications: lisinopril 10mg, atorvastatin 20mg, omeprazole 20mg. Vitals: BP 128/82, HR 72, BMI 27.4. Physical exam unremarkable. Labs: LDL 98, HbA1c 5.6%, TSH normal. Colonoscopy up to date. Assessment: Well-controlled hypertension and hyperlipidemia. Plan: continue current medications, repeat labs in 12 months, influenza vaccine given, counsel on diet and exercise.
+```
+
+---
+
+## Autopsy
+**Expected:** `autopsy`
+
+```
+AUTOPSY REPORT. Decedent: 71-year-old male. Cause of death: Acute myocardial infarction due to severe atherosclerotic coronary artery disease. Gross findings: Heart weight 520g (normal 300-350g). Left anterior descending artery 95% stenosed with acute plaque rupture and superimposed thrombus. Left ventricular wall thinning with pallor of anterior wall consistent with acute infarct. Microscopic findings: Coagulative necrosis of myocardium with neutrophilic infiltration, consistent with 12-24 hour old infarct. Toxicology: Negative.
+```
+
+---
+
+## Physical Medicine / Rehabilitation
+**Expected:** `physical_medicine`
+
+```
+Patient is a 55-year-old male referred for physiatry evaluation following CVA with residual left hemiparesis 6 weeks ago. Currently ambulatory with quad cane, left grip strength 2/5, spasticity in left upper extremity. Functional assessment: Dependent for bathing and dressing. Assessment: Left hemiplegia post-ischemic stroke, spasticity. Plan: Botox injections to left biceps and wrist flexors, aggressive PT/OT 5x/week, constraint-induced movement therapy, reassess for inpatient rehab candidacy in 2 weeks.
+```
+
+---
+
+## Dermatology
+**Expected:** `dermatology`
+*(Currently F1=0 — model has very few training examples)*
+
+```
+35-year-old female with 8-month history of scaly erythematous plaques on bilateral elbows, knees, and scalp. Plaques are well-demarcated with silvery scale. Nail pitting noted. Family history of psoriasis in mother. Assessment: Plaque psoriasis, moderate-severe. Plan: clobetasol 0.05% ointment for body, calcipotriene for scalp, dermatology referral for biologic therapy consideration.
+```
+
+```
+14-year-old male with 2-year history of recurrent eczematous rash in antecubital and popliteal fossae, neck, and periorbital area. Intensely pruritic, worse in winter. IgE elevated at 480. Skin barrier dysfunction noted. Assessment: Atopic dermatitis, moderate. Plan: triamcinolone 0.1% ointment, moisturize with ceramide-based cream twice daily, avoid known triggers, hydroxyzine at night for pruritus.
+```
+
+---
+
+# Easiest Classes (v6 — F1 = 1.00)
+These are the specialties the model predicts perfectly. Use to confirm baseline confidence.
+
+---
+
+## Bariatrics
+**Expected:** `bariatrics`
+
+```
+Patient is a 42-year-old female with BMI 47.2, presenting for pre-operative bariatric surgery evaluation. Comorbidities include type 2 diabetes, obstructive sleep apnea, and hypertension. Has completed 6-month medically supervised diet program. Psychological clearance obtained. Assessment: Morbid obesity, candidate for Roux-en-Y gastric bypass. Plan: Pre-op labs, cardiology clearance, nutritional counseling, surgery scheduled in 6 weeks.
+```
+
+---
+
+## ENT (Ear, Nose, Throat)
+**Expected:** `ent`
+
+```
+Patient is a 9-year-old male referred for recurrent tonsillitis — 7 episodes in the past 12 months, each requiring antibiotics. Parents report significant school absences. Tonsils are 3+ bilaterally with crypts. No peritonsillar abscess. Hearing within normal limits. Assessment: Recurrent tonsillitis meeting Paradise criteria. Plan: Tonsillectomy and adenoidectomy scheduled, pre-op bloodwork ordered, NPO instructions given.
+```
+
+```
+58-year-old female with 3-year progressive bilateral hearing loss, worse on the right. Audiogram shows moderate sensorineural hearing loss bilaterally. No tinnitus or vertigo. MRI IAC negative for acoustic neuroma. Assessment: Age-related sensorineural hearing loss (presbycusis). Plan: Bilateral hearing aid fitting, audiology follow-up in 6 weeks.
+```
+
+---
+
+## Hospice / Palliative Care
+**Expected:** `hospice_palliative`
+
+```
+Patient is an 81-year-old male with end-stage COPD, FEV1 18% predicted, on home oxygen 4L continuously. Multiple hospitalizations in past 6 months. Patient and family have discussed goals of care. DNR/DNI order in place. Assessment: End-stage COPD, prognosis less than 6 months. Plan: Enroll in hospice, discontinue non-comfort medications, morphine 2.5mg q4h PRN dyspnea, lorazepam 0.5mg PRN anxiety, focus on comfort and quality of life.
+```
+
+---
+
+## Letters
+**Expected:** `letters`
+
+```
+To Whom It May Concern: I am writing on behalf of my patient, Mr. John Smith, a 48-year-old male under my care for moderate persistent asthma. Due to the nature of his condition, he requires daily use of his rescue inhaler and must avoid environments with significant dust, chemical fumes, or extreme cold. I respectfully request that his workplace accommodate these medical needs including assignment to a dust-free work area and permission to keep medication on his person at all times. Please feel free to contact my office with any questions.
+```
+
+---
+
+## Office Notes
+**Expected:** `office_notes`
+
+```
+Patient is a 38-year-old female presenting for follow-up of well-controlled hypothyroidism. Feeling well, no fatigue or cold intolerance. Current medication: levothyroxine 75mcg daily. Vitals stable, weight unchanged. TSH 1.8 mIU/L (normal). Physical exam unremarkable. Assessment: Hypothyroidism, well controlled. Plan: Continue current dose, repeat TSH in 12 months, return PRN.
+```
+
+---
+
+## Ophthalmology
+**Expected:** `ophthalmology`
+
+```
+Patient is a 72-year-old male presenting with gradually worsening vision in the right eye over 12 months. Best corrected visual acuity 20/80 OD, 20/25 OS. Slit lamp exam shows 3+ nuclear sclerotic cataract OD. IOP 14 bilaterally. Fundus normal. Assessment: Visually significant cataract, right eye. Plan: Phacoemulsification with IOL implantation scheduled, pre-op measurements completed, consent obtained.
+```
+
+---
+
+## Pain Management
+**Expected:** `pain_management`
+
+```
+Patient is a 50-year-old male with chronic low back pain secondary to lumbar degenerative disc disease, on opioid therapy for 2 years. Current medications: oxycodone 10mg TID. Urine drug screen positive for prescribed opioids only. Pain currently 5/10, baseline 8/10 without medication. Functional improvement noted — back to part-time work. Assessment: Chronic low back pain, stable on opioid therapy. Plan: Continue current regimen, PDMP reviewed, pill count performed, next appointment in 4 weeks, consider spinal cord stimulator evaluation.
+```
+
+---
+
+## Pathology
+**Expected:** `pathology`
+
+```
+SURGICAL PATHOLOGY REPORT. Specimen: Right breast core needle biopsy. Clinical history: 54-year-old female, 1.8cm spiculated mass on mammogram. Gross description: Multiple tan-white core fragments, 1.2cm aggregate. Microscopic description: Infiltrating ductal carcinoma, grade 2. ER positive (95%), PR positive (80%), HER2 negative (1+). Ki-67 index 18%. No lymphovascular invasion identified. Diagnosis: Invasive ductal carcinoma, right breast, hormone receptor positive, HER2 negative.
+```
+
+---
+
+## Podiatry
+**Expected:** `podiatry`
+
+```
+Patient is a 61-year-old male with type 2 diabetes presenting for routine diabetic foot exam. Monofilament testing shows loss of protective sensation bilaterally. Pedal pulses 2+ bilaterally. ABI 1.0. Skin intact, no ulcerations. Toenails thickened with onychomycosis of bilateral great toes. Assessment: Diabetic peripheral neuropathy, onychomycosis. Plan: Nail debridement performed, oral terbinafine 250mg daily x12 weeks, custom molded orthotics ordered, footwear assessment, return in 3 months.
 ```
 
 ---
