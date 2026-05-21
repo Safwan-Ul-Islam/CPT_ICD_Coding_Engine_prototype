@@ -354,3 +354,28 @@ Patient is a 70-year-old female with known COPD presenting with worsening dyspne
 | <60% | Model is uncertain — note is ambiguous or rare specialty |
 
 A correct top-1 prediction = model working. A correct top-3 prediction = acceptable for production use.
+
+
+Cell 1 — Install & upload app.py
+
+
+!pip install -q fastapi uvicorn pyngrok nest-asyncio
+Upload app.py to /content/ via the Colab file panel (or drag-and-drop).
+
+Cell 2 — Start the server
+
+
+import nest_asyncio, uvicorn, threading
+from pyngrok import ngrok
+
+nest_asyncio.apply()
+ngrok.set_auth_token("3E2x9Lzrgcmd090KtUHJIKPGVUK_2ChwcS6iaAV7hSe3J6D4K")
+public_url = ngrok.connect(8000)
+print("Open:", public_url)
+
+threading.Thread(
+    target=uvicorn.run,
+    kwargs={"app": "app:app", "host": "0.0.0.0", "port": 8000},
+    daemon=True
+).start()
+Make sure Drive is mounted first (the model loads from MyDrive/CPT_ICD_Engine/models/specialty_model). The printed URL is your public web app link.
