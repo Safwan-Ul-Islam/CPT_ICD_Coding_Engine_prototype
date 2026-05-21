@@ -32,8 +32,16 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
+# ── Google Drive mount ─────────────────────────────────────────────────────────
+try:
+    from google.colab import drive
+    drive.mount('/content/drive')
+    print("[✓] Google Drive mounted")
+except ImportError:
+    pass  # not in Colab
+
 # ── Model config ───────────────────────────────────────────────────────────────
-MODEL_DIR = Path('/content/drive/MyDrive/CPT_ICD_Engine/models/specialty_model')
+MODEL_DIR = Path('/content/drive/MyDrive/models/specialty_model')
 DEVICE    = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 MAX_LEN   = 512
 
